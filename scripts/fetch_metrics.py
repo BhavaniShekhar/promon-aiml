@@ -1,6 +1,3 @@
-# Copyright (c) 2025 Rajinikanth Vadla
-# All rights reserved.
-
 import requests
 import pandas as pd
 import time
@@ -12,7 +9,15 @@ config.read('config.ini')
 PROM_URL = config['monitoring']['prometheus_url']
 QUERY = config['monitoring']['query']
 
-def fetch_historical(hours=1):
+def fetch_historical(hours: int = 1) -> None:
+    """Fetch recent Prometheus metrics and save the first result series to CSV.
+
+    Args:
+        hours: Number of hours of history to query, ending at the current time.
+
+    Writes the returned timestamps and CPU usage values to ``cpu_metrics.csv``.
+    Request and data errors are printed rather than propagated.
+    """
     try:
         if not os.path.exists('config.ini'):
             raise FileNotFoundError("config.ini not found")

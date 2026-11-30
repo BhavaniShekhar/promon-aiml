@@ -1,6 +1,3 @@
-# Copyright (c) 2025 Rajinikanth Vadla
-# All rights reserved.
-
 import pandas as pd
 from sklearn.ensemble import IsolationForest
 import joblib
